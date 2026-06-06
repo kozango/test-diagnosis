@@ -1,0 +1,257 @@
+/* 最小限のスタイル。iframe埋め込み前提で幅に応じて伸縮する。 */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --fg: #1f2933;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg: #ffffff;
+  --bg-soft: #f3f4f6;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", Meiryo, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.app {
+  width: 100%;
+  padding: 24px 16px 48px;
+}
+
+/* 画面幅に応じて自然に伸縮。最大幅だけ制限。 */
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.step {
+  width: 100%;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 0 0 16px;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+  margin: 0 0 12px;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin: 0 0 6px;
+}
+
+.lead {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin: 0 0 4px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 12px;
+}
+
+/* ボタン */
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-primary:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--fg);
+  border-color: var(--border);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+/* 質問 */
+.question {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 0 0 16px;
+}
+
+.question legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option input {
+  margin: 0;
+}
+
+/* スコア */
+.scores {
+  background: var(--bg-soft);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 0 0 24px;
+}
+
+.score-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.score-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.score-list li:last-child {
+  border-bottom: none;
+}
+
+.score-value {
+  font-weight: 700;
+}
+
+/* フォーム */
+.field {
+  margin: 0 0 16px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="url"] {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.field.checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.required {
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.85rem;
+  margin: 6px 0 0;
+}
+
+/* honeypot は視覚・スクリーンリーダーから隠す */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* 詳細結果 */
+.detail-block {
+  margin: 0 0 20px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.steps {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.steps li {
+  margin-bottom: 8px;
+}
+
+.cta {
+  background: var(--bg-soft);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  margin-top: 24px;
+}
+
+.cta p {
+  margin: 0 0 16px;
+}
